@@ -1,8 +1,8 @@
 ---
-name: 기능
+name: 기능 추가
 about: 새 기능이나 작업 단위를 제안합니다
 title: "feat: "
-labels: ""
+labels: ["feat"]
 ---
 
 ## 목표
