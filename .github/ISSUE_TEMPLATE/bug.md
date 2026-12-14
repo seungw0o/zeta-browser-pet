@@ -1,8 +1,8 @@
 ---
-name: 버그
+name: 버그 제보
 about: 예상과 다르게 동작하는 부분을 알려 주세요
 title: "fix: "
-labels: ""
+labels: ["fix"]
 ---
 
 ## 현상

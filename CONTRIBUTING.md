@@ -35,11 +35,17 @@ fix: 새로고침 후 펫 방향이 반대로 보이는 문제 수정
 
 - `develop`: 개발 기본 브랜치. 모든 PR은 여기로 올립니다.
 - `main`: 제출용. 제출할 때 `develop`을 합칩니다.
-- 작업 브랜치: `타입/이슈번호-짧은-설명`
+- 작업 브랜치: `타입/이슈번호-짧은-설명`. 이슈가 없는 작업은 `타입/짧은-설명`
   - 예: `feat/4-click-reaction`, `fix/12-facing-on-reload`, `chore/setup`
+
+## 이슈
+
+- `feat`, `fix`처럼 동작이 바뀌는 작업은 이슈를 먼저 만듭니다.
+- `chore`, `docs`, `style`처럼 설정이나 문서만 바꾸는 작업은 이슈 없이 PR만 올립니다.
 
 ## PR
 
+- PR 제목은 커밋과 같은 형식(`타입: 무엇을 했는지`)으로 쓰고, 타입과 같은 라벨을 답니다.
 - 이슈 하나에 PR 하나. PR 설명은 `.github/pull_request_template.md`를 따릅니다.
 - 머지 전에 `pnpm compile`, `pnpm lint`, `pnpm build`가 통과해야 하고, 크롬에서 직접 확인합니다.
 - 커밋은 squash 하지 않고 그대로 머지합니다.
