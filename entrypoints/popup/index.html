@@ -5,8 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>zeta 브라우저 펫</title>
     <meta name="manifest.type" content="browser_action" />
+    <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <h1>zeta 브라우저 펫</h1>
+    <h1 id="title">함께할 캐릭터</h1>
+    <div id="characters" role="radiogroup" aria-labelledby="title"></div>
+    <script type="module" src="./main.ts"></script>
   </body>
 </html>

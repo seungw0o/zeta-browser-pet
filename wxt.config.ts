@@ -11,7 +11,8 @@ export default defineConfig({
     permissions: ["storage"],
     web_accessible_resources: [
       {
-        resources: ["assets/eve-idle.webp", "assets/eve-surprised.webp"],
+        // 웹페이지 안에 띄우는 이미지라 공개해야 보인다. *는 하위 폴더까지 포함해서 캐릭터를 추가해도 고칠 필요가 없다
+        resources: ["assets/characters/*"],
         matches: ["<all_urls>"],
       },
     ],

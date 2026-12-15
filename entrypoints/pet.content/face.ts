@@ -1,25 +1,32 @@
 import type { ContentScriptContext } from "#imports";
+import type { Character } from "@/utils/characters";
 
 const SURPRISED_MS = 1500;
 
 export const createFace = (
   ctx: ContentScriptContext,
   pet: HTMLImageElement,
+  character: Character,
 ) => {
-  const idleSrc = browser.runtime.getURL("/assets/eve-idle.webp");
-  const surprisedSrc = browser.runtime.getURL("/assets/eve-surprised.webp");
   let surprisedTimer: number | undefined;
 
   const showIdle = () => {
     clearTimeout(surprisedTimer);
-    pet.src = idleSrc;
+    pet.src = browser.runtime.getURL(character.idleImage);
   };
 
   const showSurprised = () => {
     clearTimeout(surprisedTimer); // 연속으로 클릭해도 마지막 클릭부터 다시 세도록 이전 타이머를 지운다
-    pet.src = surprisedSrc;
+    pet.src = browser.runtime.getURL(character.surprisedImage);
     surprisedTimer = ctx.setTimeout(showIdle, SURPRISED_MS);
   };
 
-  return { showIdle, showSurprised };
+  const changeCharacter = (next: Character) => {
+    character = next;
+    pet.alt = next.name;
+    showIdle(); // 놀란 표정 중에 바뀌어도 타이머를 지우고 새 캐릭터의 기본 표정부터 보여준다
+  };
+  changeCharacter(character);
+
+  return { showIdle, showSurprised, changeCharacter };
 };
