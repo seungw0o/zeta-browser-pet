@@ -9,5 +9,11 @@ export default defineConfig({
     description: "브라우저 화면 위에서 함께 지내는 zeta 펫",
     // chrome.storage 사용 권한 (펫 상태 저장용). 사이트 접근은 pet content script의 matches(<all_urls>)로 받음
     permissions: ["storage"],
+    web_accessible_resources: [
+      {
+        resources: ["assets/eve-idle.webp"],
+        matches: ["<all_urls>"],
+      },
+    ],
   },
 });

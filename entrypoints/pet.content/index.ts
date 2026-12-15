@@ -9,9 +9,10 @@ export default defineContentScript({
       position: "inline",
       anchor: "body",
       onMount(container) {
-        const pet = document.createElement("div");
+        const pet = document.createElement("img");
         pet.className = "pet";
-        pet.textContent = "zeta";
+        pet.src = browser.runtime.getURL("/assets/eve-idle.webp");
+        pet.alt = "이브";
         container.append(pet);
       },
     });
