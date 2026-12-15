@@ -11,7 +11,7 @@ export default defineConfig({
     permissions: ["storage"],
     web_accessible_resources: [
       {
-        resources: ["assets/eve-idle.webp"],
+        resources: ["assets/eve-idle.webp", "assets/eve-surprised.webp"],
         matches: ["<all_urls>"],
       },
     ],
