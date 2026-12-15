@@ -1,0 +1,8 @@
+.pet {
+  position: fixed;
+  right: 16px;
+  top: 16px;
+  z-index: 2147483647;
+  display: block;
+  height: 130px;
+}
