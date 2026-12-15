@@ -1,5 +1,7 @@
 import "./style.css";
 
+const DRAG_THRESHOLD_PX = 4;
+
 export default defineContentScript({
   matches: ["<all_urls>"],
   cssInjectionMode: "ui",
@@ -31,6 +33,9 @@ export default defineContentScript({
           pointerId: number;
           offsetX: number;
           offsetY: number;
+          startX: number; // 누른 지점의 좌표. 여기서 얼마나 움직였는지 잰다
+          startY: number; // 누른 지점의 좌표. 여기서 얼마나 움직였는지 잰다
+          moved: boolean; // drag 상태인지를 판별하기 위한 변수
         } | null = null;
 
         pet.addEventListener("pointerdown", (e) => {
@@ -42,16 +47,29 @@ export default defineContentScript({
             pointerId: e.pointerId,
             offsetX: e.clientX - rect.left, // 펫 왼쪽 위 모서리에서 잡은 지점까지의 거리. 끄는 동안 잡은 지점이 커서 밑에 계속 있게 한다
             offsetY: e.clientY - rect.top,
+            startX: e.clientX,
+            startY: e.clientY,
+            moved: false,
           };
         });
 
         pet.addEventListener("pointermove", (e) => {
           if (!drag || e.pointerId !== drag.pointerId) return;
+          if (!drag.moved) {
+            const distance = Math.hypot(
+              // 커서가 움직인 거리를 계산
+              e.clientX - drag.startX,
+              e.clientY - drag.startY,
+            );
+            if (distance < DRAG_THRESHOLD_PX) return; // 기준 거리보다 덜 움직였으면 아직 드래그로 보지 않는다
+            drag.moved = true;
+          }
           placeAt(e.clientX - drag.offsetX, e.clientY - drag.offsetY);
         });
 
         const endDrag = (e: PointerEvent) => {
           if (!drag || e.pointerId !== drag.pointerId) return;
+          if (e.type === "pointerup" && !drag.moved) console.log("클릭"); // 드래그 없이 손을 뗐으면 클릭. pointercancel은 브라우저가 끊은 거라 제외한다
           drag = null;
         };
         pet.addEventListener("pointerup", endDrag);
