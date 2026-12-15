@@ -2,10 +2,14 @@ import { placeAt } from "./position";
 
 const DRAG_THRESHOLD_PX = 4;
 
-// 클릭과 드래그 시작을 알려주기만 한다. 그때 무엇을 할지는 부르는 쪽에서 정한다
+// 클릭과 드래그 시작, 끝을 알려주기만 한다. 그때 무엇을 할지는 부르는 쪽에서 정한다
 export const enableDrag = (
   pet: HTMLElement,
-  { onClick, onDragStart }: { onClick: () => void; onDragStart: () => void },
+  {
+    onClick,
+    onDragStart,
+    onDragEnd,
+  }: { onClick: () => void; onDragStart: () => void; onDragEnd: () => void },
 ) => {
   let drag: {
     pointerId: number;
@@ -48,7 +52,8 @@ export const enableDrag = (
 
   const endDrag = (e: PointerEvent) => {
     if (!drag || e.pointerId !== drag.pointerId) return;
-    if (e.type === "pointerup" && !drag.moved) onClick(); // 드래그 없이 손을 뗐으면 클릭. pointercancel은 브라우저가 끊은 거라 제외한다
+    if (drag.moved) onDragEnd();
+    else if (e.type === "pointerup") onClick(); // 드래그 없이 손을 뗐으면 클릭. pointercancel은 브라우저가 끊은 거라 제외한다
     drag = null;
   };
   pet.addEventListener("pointerup", endDrag);
