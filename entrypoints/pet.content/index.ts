@@ -22,7 +22,7 @@ export default defineContentScript({
     const ui = await createShadowRootUi(ctx, {
       name: "zeta-pet",
       position: "inline",
-      anchor: "body",
+      anchor: "html",
       onMount(container, _shadow, shadowHost) {
         const pet = document.createElement("img");
         pet.className = "pet";
