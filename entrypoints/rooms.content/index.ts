@@ -12,6 +12,7 @@ export default defineContentScript({
     if (!takeSyncRequest()) return;
 
     const showNotice = await createNotice(ctx);
+    showNotice("대화 목록을 읽고 있어요", "잠시만 기다려 주세요");
     const rooms = await waitForRooms(ctx);
     if (!rooms) {
       showNotice("대화 목록을 읽지 못했어요", "팝업에서 다시 시도해 주세요");

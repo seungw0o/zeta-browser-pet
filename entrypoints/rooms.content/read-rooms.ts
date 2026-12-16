@@ -2,7 +2,7 @@ import type { ContentScriptContext } from "#imports";
 import { type Character, CHARACTERS } from "@/utils/characters";
 
 const SETTLE_MS = 500;
-const GIVE_UP_MS = 15000;
+const GIVE_UP_MS = 5000;
 
 // 행에는 채팅 미리보기가 들어 있어서 글자는 읽지 않고 링크와 이미지만 쓴다
 const readRooms = () => {
