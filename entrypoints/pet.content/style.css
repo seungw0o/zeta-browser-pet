@@ -9,6 +9,11 @@
   anchor-name: --pet;
 }
 
+.pet-body {
+  height: 100%;
+  transform-origin: top;
+}
+
 .pet-image {
   display: block;
   width: 100%;
@@ -27,11 +32,40 @@
       bob 1.2s ease-in-out infinite alternate,
       squash 350ms ease-out;
   }
+
+  .pet-body {
+    transition:
+      rotate 200ms ease-out,
+      transform 200ms ease-out;
+  }
+
+  .pet-body.dragging {
+    /* 지연을 둬서 가운데, 즉 똑바로 선 자세에서 시작한다 */
+    animation: swing 400ms ease-in-out -200ms infinite alternate;
+  }
+
+  /* 펫이 끄는 방향보다 뒤처져 따라온다 */
+  .pet-body.to-right {
+    transform: rotate(8deg);
+  }
+
+  .pet-body.to-left {
+    transform: rotate(-8deg);
+  }
 }
 
 @keyframes bob {
   to {
     translate: 0 -6px;
+  }
+}
+
+@keyframes swing {
+  from {
+    rotate: -6deg;
+  }
+  to {
+    rotate: 6deg;
   }
 }
 

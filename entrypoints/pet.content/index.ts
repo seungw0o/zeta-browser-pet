@@ -6,7 +6,7 @@ import {
 } from "@/utils/selected-character";
 import { enableDrag } from "./drag";
 import { createFace } from "./face";
-import { squash } from "./motion";
+import { lean, squash, startSwing, stopSwing } from "./motion";
 import { keepInWindow, placeAt } from "./position";
 import { createRoomButton } from "./room-button";
 import {
@@ -27,10 +27,15 @@ export default defineContentScript({
       onMount(container, _shadow, shadowHost) {
         const pet = document.createElement("div");
         pet.className = "pet";
+        // 상자 안쪽만 움직인다
+        // 바깥 상자까지 움직이면 저장할 위치가 흔들리고 버튼도 따라 움직인다
+        const petBody = document.createElement("div");
+        petBody.className = "pet-body";
         const petImage = document.createElement("img");
         petImage.className = "pet-image";
         petImage.draggable = false; // 이미지를 끌 때 브라우저가 띄우는 반투명 복사본을 없앤다
-        pet.append(petImage);
+        petBody.append(petImage);
+        pet.append(petBody);
 
         const face = createFace(ctx, petImage);
         const roomButton = createRoomButton(ctx, shadowHost);
@@ -46,8 +51,13 @@ export default defineContentScript({
           onDragStart: () => {
             face.showIdle(); // 놀란 표정 중에 끌면 기본 표정으로 되돌린다
             roomButton.hidden = true;
+            startSwing(petBody);
           },
-          onDragEnd: () => savePosition(pet),
+          onDragTurn: (toRight) => lean(petBody, toRight),
+          onDragEnd: () => {
+            stopSwing(petBody);
+            savePosition(pet);
+          },
         });
         keepInWindow(ctx, pet);
         followSavedPosition(ctx, pet);
