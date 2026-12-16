@@ -27,7 +27,7 @@ export default defineContentScript({
       await addSyncedRooms(found);
       showNotice(
         `데려올 수 있는 캐릭터: ${names.join(", ")}`,
-        `확인한 대화방 ${rooms.length}개`,
+        `팝업에서 골라보세요 (확인한 대화방 ${rooms.length}개)`,
       );
     } else {
       const allNames = CHARACTERS.map(({ name }) => name).join(", ");

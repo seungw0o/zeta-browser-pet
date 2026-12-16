@@ -1,4 +1,5 @@
 import "./style.css";
+import type { Character } from "@/utils/characters";
 import { followCharacter, loadCharacter } from "@/utils/selected-character";
 import { enableDrag } from "./drag";
 import { createFace } from "./face";
@@ -14,7 +15,6 @@ export default defineContentScript({
   cssInjectionMode: "ui",
   async main(ctx) {
     const savedPosition = await loadPosition(); // 펫을 띄운 뒤에 불러오면 기본 자리에 보였다가 옮겨 가서 먼저 불러온다
-    const character = await loadCharacter(); // 위치와 같은 이유. 나중에 불러오면 이브가 먼저 잠깐 보인다
     const ui = await createShadowRootUi(ctx, {
       name: "zeta-pet",
       position: "inline",
@@ -24,7 +24,7 @@ export default defineContentScript({
         pet.className = "pet";
         pet.draggable = false; // 이미지를 끌때 생기는 고스트 이미지 해제
 
-        const face = createFace(ctx, pet, character);
+        const face = createFace(ctx, pet);
         container.append(pet);
         if (savedPosition) placeAt(pet, savedPosition.x, savedPosition.y);
 
@@ -35,9 +35,17 @@ export default defineContentScript({
         });
         keepInWindow(ctx, pet);
         followSavedPosition(ctx, pet);
-        followCharacter(ctx, face.changeCharacter);
+        return face; // ui.mounted로 꺼내 쓴다
       },
     });
-    ui.mount();
+
+    // 고른 캐릭터가 생겼을 때 처음 띄운다. onMount의 이벤트가 두 번 등록되지 않게 한 번만 mount한다
+    const showCharacter = (character: Character | null) => {
+      if (!character) return;
+      if (!ui.mounted) ui.mount();
+      ui.mounted?.changeCharacter(character);
+    };
+    followCharacter(ctx, showCharacter); // 불러오는 사이에 고른 것도 놓치지 않게 먼저 지켜본다
+    showCharacter(await loadCharacter());
   },
 });

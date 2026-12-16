@@ -26,7 +26,7 @@ document
   .querySelector("#characters")
   ?.append(
     ...CHARACTERS.map((character) =>
-      createCard(character, character.id === selected.id),
+      createCard(character, character.id === selected?.id),
     ),
   );
 

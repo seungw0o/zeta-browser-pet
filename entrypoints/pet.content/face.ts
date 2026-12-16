@@ -6,8 +6,8 @@ const SURPRISED_MS = 1500;
 export const createFace = (
   ctx: ContentScriptContext,
   pet: HTMLImageElement,
-  character: Character,
 ) => {
+  let character: Character; // 띄우자마자 changeCharacter로 정한다
   let surprisedTimer: number | undefined;
 
   const showIdle = () => {
@@ -26,7 +26,6 @@ export const createFace = (
     pet.alt = next.name;
     showIdle(); // 놀란 표정 중에 바뀌어도 타이머를 지우고 새 캐릭터의 기본 표정부터 보여준다
   };
-  changeCharacter(character);
 
   return { showIdle, showSurprised, changeCharacter };
 };
