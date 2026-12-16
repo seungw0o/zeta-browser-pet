@@ -8,4 +8,31 @@
   width: 108px;
   height: 130px;
   object-fit: contain;
+  anchor-name: --pet;
+}
+
+.room-button {
+  position: fixed;
+  /* 펫 아래에 두고, 자리가 없으면 브라우저가 위, 왼쪽, 오른쪽 순서로 옮긴다. 펫이 움직이면 같이 따라간다 */
+  position-anchor: --pet;
+  position-area: bottom;
+  position-try-fallbacks: top, left, right;
+  z-index: 2147483647;
+  margin: 8px;
+  padding: 8px 12px;
+  background: #212122;
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 12px;
+  font-family:
+    "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic",
+    sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.room-button:hover {
+  background: #333;
 }
