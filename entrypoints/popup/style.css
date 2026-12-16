@@ -1,7 +1,7 @@
 /*
   팝업에서 쓰는 글자만 담은 Pretendard. 팝업 문구나 캐릭터 이름을 바꾸면 --text를 고쳐서 다시 만든다.
   글자를 줄인 폰트는 라이선스(OFL) 때문에 Pretendard라는 이름을 쓸 수 없어서, 이름 정보를 빼고(--name-IDs) 다른 이름으로 부른다.
-  pyftsubset ~/Library/Fonts/PretendardVariable.ttf --text="함께할 캐릭터 대화한 캐릭터를 브라우저로 데려와요 zeta 대화 목록 가져오기 대화 내용은 읽지 않아요 이브 헤이즈 이 겸" --flavor=woff2 --name-IDs=0,13,14 --output-file=public/assets/fonts/popup.woff2
+  pyftsubset ~/Library/Fonts/PretendardVariable.ttf --text="함께할 캐릭터 대화한 캐릭터를 브라우저로 데려와요 zeta 대화 목록 가져오기 대화 내용은 읽지 않아요 대화를 나눠보세요! 이브 헤이즈 이 겸" --flavor=woff2 --name-IDs=0,13,14 --output-file=public/assets/fonts/popup.woff2
 */
 @font-face {
   font-family: "Zeta Pet Popup";
@@ -43,6 +43,7 @@ h1 {
 .card {
   position: relative;
   display: grid;
+  grid-template-rows: auto auto 32px; /* 마지막 줄은 잠긴 카드의 링크 자리. 잠금이 풀려도 카드 높이가 변하지 않게 늘 비워 둔다 */
   justify-items: center;
   gap: 8px;
   padding: 10px 2px 8px;
@@ -64,7 +65,15 @@ h1 {
   font-weight: 600;
 }
 
-.card:has(:focus-visible),
+/* :hover와 우선순위가 같아서, 마우스를 올려도 색이 그대로이게 그 뒤에 둔다 */
+.card:has(:disabled) {
+  background: #212122;
+  color: rgb(255 255 255 / 60%);
+  cursor: default;
+}
+
+.card:has(input:focus-visible),
+.card a:focus-visible,
 #sync:focus-visible {
   outline: 2px solid #a799ff;
   outline-offset: 2px;
@@ -84,6 +93,32 @@ h1 {
   width: 74px;
   height: 88px;
   object-fit: contain;
+}
+
+/* 실루엣 이미지를 따로 두지 않고, 대기 이미지를 검게 만든 뒤 카드보다 조금 밝은 회색으로 올린다 */
+.card :disabled + img {
+  filter: brightness(0) invert(24%);
+}
+
+/* 이미지와 같은 자리에 겹쳐서 자물쇠가 실루엣 가운데에 오게 한다 */
+.card:has(:disabled)::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 100%;
+  height: 88px;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'><rect x='4' y='10' width='16' height='11' rx='2'/><path d='M8 10V7a4 4 0 0 1 8 0v3'/></svg>")
+    center no-repeat;
+}
+
+.card a {
+  width: min-content; /* 카드 너비와 상관없이 늘 두 줄로 나누고, 초점 테두리가 글자에 맞게 둘러지게 한다 */
+  color: #a799ff;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+  word-break: keep-all; /* 낱말 중간이 아니라 띄어쓰기에서 줄을 바꾼다 */
 }
 
 #sync {
