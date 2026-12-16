@@ -24,11 +24,14 @@ export default defineContentScript({
       position: "inline",
       anchor: "html",
       onMount(container, _shadow, shadowHost) {
-        const pet = document.createElement("img");
+        const pet = document.createElement("div");
         pet.className = "pet";
-        pet.draggable = false; // 이미지를 끌 때 브라우저가 띄우는 반투명 복사본을 없앤다
+        const petImage = document.createElement("img");
+        petImage.className = "pet-image";
+        petImage.draggable = false; // 이미지를 끌 때 브라우저가 띄우는 반투명 복사본을 없앤다
+        pet.append(petImage);
 
-        const face = createFace(ctx, pet);
+        const face = createFace(ctx, petImage);
         const roomButton = createRoomButton(ctx, shadowHost);
         container.append(pet, roomButton);
         if (savedPosition) placeAt(pet, savedPosition.x, savedPosition.y);

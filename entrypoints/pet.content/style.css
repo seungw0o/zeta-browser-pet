@@ -3,12 +3,17 @@
   right: 16px;
   top: 16px;
   z-index: 2147483647;
-  display: block;
   /* 표정 이미지마다 폭이 달라서 칸 크기를 고정한다. 안 그러면 표정이 바뀔 때 펫이 옆으로 밀린다 */
   width: 108px;
   height: 130px;
-  object-fit: contain;
   anchor-name: --pet;
+}
+
+.pet-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .room-button {
