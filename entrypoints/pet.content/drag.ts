@@ -52,9 +52,9 @@ export const enableDrag = (
   const endDrag = (e: PointerEvent) => {
     if (!drag || e.pointerId !== drag.pointerId) return;
     if (drag.moved) onDragEnd();
-    else if (e.type === "pointerup") onClick(); // 드래그 없이 손을 뗐으면 클릭. pointercancel은 브라우저가 끊은 거라 제외한다
+    else if (e.type === "pointerup") onClick(); // 드래그 없이 손을 뗐으면 클릭. 메뉴가 떠서 캡처만 풀린 경우(lostpointercapture)는 클릭으로 보지 않는다
     drag = null;
   };
   pet.addEventListener("pointerup", endDrag);
-  pet.addEventListener("pointercancel", endDrag);
+  pet.addEventListener("lostpointercapture", endDrag);
 };
