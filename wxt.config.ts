@@ -3,7 +3,7 @@ import { defineConfig } from "wxt";
 // 설정 항목: https://wxt.dev/api/reference/wxt/interfaces/inlineconfig.html
 export default defineConfig({
   manifest: {
-    // 크롬 확장 프로그램 목록과 툴바에 보이는 이름
+    // 크롬 확장 프로그램 목록에 보이는 이름
     name: "zeta 브라우저 펫",
     // 크롬 웹스토어와 확장 프로그램 관리 화면에 보이는 설명
     description: "브라우저 화면 위에서 함께 지내는 zeta 펫",
