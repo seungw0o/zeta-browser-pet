@@ -1,4 +1,5 @@
 import { type Character, CHARACTERS } from "@/utils/characters";
+import { openRoomList } from "@/utils/room-sync-request";
 import { loadCharacter, saveCharacter } from "@/utils/selected-character";
 
 const createCard = (character: Character, selected: boolean) => {
@@ -28,3 +29,5 @@ document
       createCard(character, character.id === selected.id),
     ),
   );
+
+document.querySelector("#sync")?.addEventListener("click", openRoomList);

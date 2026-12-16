@@ -1,16 +1,37 @@
+/*
+  팝업에서 쓰는 글자만 담은 Pretendard. 팝업 문구나 캐릭터 이름을 바꾸면 --text를 고쳐서 다시 만든다.
+  글자를 줄인 폰트는 라이선스(OFL) 때문에 Pretendard라는 이름을 쓸 수 없어서, 이름 정보를 빼고(--name-IDs) 다른 이름으로 부른다.
+  pyftsubset ~/Library/Fonts/PretendardVariable.ttf --text="함께할 캐릭터 대화한 캐릭터를 브라우저로 데려와요 zeta 대화 목록 가져오기 대화 내용은 읽지 않아요 이브 헤이즈 이 겸" --flavor=woff2 --name-IDs=0,13,14 --output-file=public/assets/fonts/popup.woff2
+*/
+@font-face {
+  font-family: "Zeta Pet Popup";
+  src: url("/assets/fonts/popup.woff2") format("woff2");
+  font-weight: 45 930;
+}
+
 body {
   box-sizing: border-box;
   width: 320px;
   margin: 0;
-  padding: 16px;
-  background: #fff;
-  color: #1c1c1e;
-  font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  padding: 20px 16px 16px;
+  background: #151516;
+  color: #fff;
+  font-family:
+    "Zeta Pet Popup", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 
 h1 {
-  margin: 0 0 12px;
-  font-size: 16px;
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.description {
+  margin: 0 0 16px;
+  color: rgb(255 255 255 / 70%);
+  font-size: 14px;
+  line-height: 20px;
 }
 
 #characters {
@@ -20,39 +41,69 @@ h1 {
 }
 
 .card {
+  position: relative;
   display: grid;
   justify-items: center;
   gap: 8px;
-  padding: 12px 4px 10px;
-  border: 2px solid #e3e3e6;
-  border-radius: 8px;
+  padding: 10px 2px 8px;
+  border: 2px solid transparent; /* 선택했을 때 색만 바꿔서 카드 크기가 변하지 않게 미리 둔다 */
+  border-radius: 12px;
+  background: #333;
   font-size: 14px;
+  line-height: 20px;
   cursor: pointer;
 }
 
 .card:hover {
-  border-color: #b4b4ba;
+  background: #3d3d3d;
 }
 
 .card:has(:checked) {
-  border-color: #1c1c1e;
-  background: #f3f3f5;
-  font-weight: 700;
+  border-color: #7c67ff;
+  background: #3a3654;
+  font-weight: 600;
 }
 
-.card:has(:focus-visible) {
-  outline: 2px solid #2f6fed;
+.card:has(:focus-visible),
+#sync:focus-visible {
+  outline: 2px solid #a799ff;
   outline-offset: 2px;
 }
 
+/* display: none으로 숨기면 Tab, 방향키, 스크린 리더로 고를 수 없어서 눈에만 안 보이게 한다 */
 .card input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   margin: 0;
-  accent-color: #1c1c1e;
+  clip-path: inset(50%);
   outline: none; /* 초점 표시는 카드 전체에 한다 */
 }
 
 .card img {
-  width: 76px;
-  height: 92px;
+  width: 74px;
+  height: 88px;
   object-fit: contain;
+}
+
+#sync {
+  width: 100%;
+  height: 48px;
+  margin-top: 16px;
+  border: none;
+  border-radius: 6px;
+  background: #6728ff;
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.note {
+  margin: 12px 0 0;
+  color: rgb(255 255 255 / 60%);
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
 }
