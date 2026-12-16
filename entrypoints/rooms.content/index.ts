@@ -1,17 +1,22 @@
 import "./style.css";
 import { CHARACTERS } from "@/utils/characters";
+import { findOpenedCharacter } from "@/utils/room-open-request";
 import { isSyncRequested } from "@/utils/room-sync-request";
 import { addSyncedRooms } from "@/utils/synced-rooms";
+import { noticeBrokenRoom } from "./broken-room";
 import { createNotice } from "./notice";
 import { findCharacterRooms, waitForRooms } from "./read-rooms";
 
 export default defineContentScript({
-  matches: ["https://zeta-ai.io/ko/rooms"],
+  matches: ["https://zeta-ai.io/ko/rooms", "https://zeta-ai.io/ko/rooms/*"],
   cssInjectionMode: "ui",
   async main(ctx) {
+    const character = findOpenedCharacter();
+    if (character) return noticeBrokenRoom(ctx, character);
+
     if (!isSyncRequested()) return;
 
-    const showNotice = await createNotice(ctx);
+    const { showNotice } = await createNotice(ctx);
     showNotice("대화 목록을 읽고 있어요", "잠시만 기다려 주세요");
     const rooms = await waitForRooms(ctx);
     if (!rooms) {

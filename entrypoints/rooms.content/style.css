@@ -35,3 +35,13 @@
   font-size: 14px;
   font-weight: 400;
 }
+
+.notice-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: #a799ff;
+  font-size: 14px;
+  font-weight: 600;
+  /* 알림은 클릭을 통과시키므로 링크만 누를 수 있게 되돌린다 */
+  pointer-events: auto;
+}
