@@ -16,12 +16,12 @@ export const enableDrag = (
     offsetX: number;
     offsetY: number;
     startX: number; // 누른 지점의 좌표. 여기서 얼마나 움직였는지 잰다
-    startY: number; // 누른 지점의 좌표. 여기서 얼마나 움직였는지 잰다
-    moved: boolean; // drag 상태인지를 판별하기 위한 변수
+    startY: number;
+    moved: boolean; // 기준 거리보다 많이 움직였는지. 클릭과 드래그를 구분한다
   } | null = null;
 
   pet.addEventListener("pointerdown", (e) => {
-    if (e.button !== 0) return; // 마우스 왼쪽 버튼이 아니면 return
+    if (e.button !== 0) return;
     e.preventDefault(); // 글자 선택 이벤트가 발생하지 않도록
     pet.setPointerCapture(e.pointerId); // 커서가 펫을 벗어나도 펫이 이벤트를 계속 받도록
     const rect = pet.getBoundingClientRect();
@@ -39,7 +39,6 @@ export const enableDrag = (
     if (!drag || e.pointerId !== drag.pointerId) return;
     if (!drag.moved) {
       const distance = Math.hypot(
-        // 커서가 움직인 거리를 계산
         e.clientX - drag.startX,
         e.clientY - drag.startY,
       );

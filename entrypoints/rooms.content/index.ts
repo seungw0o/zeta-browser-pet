@@ -1,7 +1,7 @@
 import "./style.css";
 import { CHARACTERS } from "@/utils/characters";
 import { takeSyncRequest } from "@/utils/room-sync-request";
-import { saveSyncedRooms } from "@/utils/synced-rooms";
+import { addSyncedRooms } from "@/utils/synced-rooms";
 import { createNotice } from "./notice";
 import { findCharacterRooms, waitForRooms } from "./read-rooms";
 
@@ -16,19 +16,18 @@ export default defineContentScript({
     const rooms = await waitForRooms(ctx);
     if (!rooms) {
       showNotice("대화 목록을 읽지 못했어요", "팝업에서 다시 시도해 주세요");
-      return; // 저장하면 전에 찾아 둔 대화방이 지워져서 그대로 둔다
+      return;
     }
 
     const found = findCharacterRooms(rooms);
-    // zeta는 목록 요청이 실패해도 빈 목록 문구를 보여 줘서, 빈 목록만 보고 옛 기록을 지우지 않는다
-    if (rooms.length > 0) await saveSyncedRooms(found);
     const names = CHARACTERS.filter(({ id }) => found[id]).map(
       ({ name }) => name,
     );
     if (names.length > 0) {
+      await addSyncedRooms(found);
       showNotice(
         `데려올 수 있는 캐릭터: ${names.join(", ")}`,
-        `확인한 대화방 ${rooms.length}개`,
+        `팝업에서 골라보세요 (확인한 대화방 ${rooms.length}개)`,
       );
     } else {
       const allNames = CHARACTERS.map(({ name }) => name).join(", ");

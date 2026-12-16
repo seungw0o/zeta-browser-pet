@@ -13,8 +13,8 @@ export const placeAt = (pet: HTMLElement, x: number, y: number) => {
 
 export const keepInWindow = (ctx: ContentScriptContext, pet: HTMLElement) => {
   ctx.addEventListener(window, "resize", () => {
-    // 창이 줄면 펫을 다시 화면 안으로 넣는다. window 리스너는 펫이 사라져도 남아서, ctx로 달아 content script가 정리될 때 같이 떼지게 한다
-    if (!pet.style.left) return; // 드래그를 하지 않았다면, 기본 위치에 있기 때문에 별도의 처리가 필요하지 않다
+    // 창이 줄면 펫을 다시 화면 안으로 넣는다. window 리스너는 펫이 사라져도 남아서, ctx로 달아 content script가 정리될 때 같이 없앤다
+    if (!pet.style.left) return; // 아직 옮기지 않은 펫은 CSS로 오른쪽 위에 붙어 있어서 옮길 필요가 없다
     const rect = pet.getBoundingClientRect();
     placeAt(pet, rect.left, rect.top);
   });

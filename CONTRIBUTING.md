@@ -60,6 +60,7 @@ fix: 새로고침 후 펫 방향이 반대로 보이는 문제 수정
 - 타입: `PascalCase`
 - 상수: `UPPER_SNAKE_CASE`, 단위가 있으면 이름 끝에 붙입니다. 예: `SLEEP_AFTER_MS`, `DRAG_THRESHOLD_PX`
 - 파일: `kebab-case.ts`. 파일 하나에는 역할 하나만 둡니다.
+- 용어: 화면에 떠 있는 것은 펫(`pet`), 그 펫이 누구인지는 캐릭터(`character`)라고 씁니다.
 
 작성:
 
