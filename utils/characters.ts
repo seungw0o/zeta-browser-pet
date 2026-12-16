@@ -1,6 +1,8 @@
-// 팝업과 content script가 같이 쓰는 목록. 캐릭터를 늘릴 때 이미지 두 장과 여기 한 항목만 추가하면 되게 한곳에 모은다
-// plotImage는 zeta 대화 목록에서 캐릭터를 찾을 때 쓰는 이미지 주소(? 뒤는 뺀다). 플롯 이름은 캐릭터 이름과 달라서 이미지로 찾는다 (이브의 플롯 이름은 Escape from Seoul)
-// plotPage는 아직 대화하지 않아 잠긴 캐릭터를 만나러 가는 플롯 페이지 주소
+// 팝업과 content script가 같이 쓰는 캐릭터 목록
+// 캐릭터를 늘릴 때는 이미지 두 장과 여기 한 항목을 추가하고 팝업 폰트를 다시 만든다 (popup/style.css)
+// plotImage는 zeta 대화 목록에서 캐릭터를 찾을 때 쓰는 이미지 주소 (? 뒤는 뺀다)
+// 플롯 이름은 캐릭터 이름과 다를 수 있어서 이미지로 찾는다 (이브의 플롯 이름은 Escape from Seoul)
+// plotPage는 캐릭터를 만나러 가는 플롯 페이지 주소
 export const CHARACTERS = [
   {
     id: "eve",
