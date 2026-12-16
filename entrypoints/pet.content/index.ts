@@ -7,6 +7,7 @@ import {
 import { enableDrag } from "./drag";
 import { createFace } from "./face";
 import { keepInWindow, placeAt } from "./position";
+import { createRoomButton } from "./room-button";
 import {
   followSavedPosition,
   loadPosition,
@@ -22,18 +23,25 @@ export default defineContentScript({
       name: "zeta-pet",
       position: "inline",
       anchor: "body",
-      onMount(container) {
+      onMount(container, _shadow, shadowHost) {
         const pet = document.createElement("img");
         pet.className = "pet";
         pet.draggable = false; // 이미지를 끌 때 브라우저가 띄우는 반투명 복사본을 없앤다
 
         const face = createFace(ctx, pet);
-        container.append(pet);
+        const roomButton = createRoomButton(ctx, shadowHost);
+        container.append(pet, roomButton);
         if (savedPosition) placeAt(pet, savedPosition.x, savedPosition.y);
 
         enableDrag(pet, {
-          onClick: face.showSurprised,
-          onDragStart: face.showIdle, // 놀란 표정 중에 끌면 기본 표정으로 되돌린다
+          onClick: () => {
+            face.showSurprised();
+            roomButton.hidden = false;
+          },
+          onDragStart: () => {
+            face.showIdle(); // 놀란 표정 중에 끌면 기본 표정으로 되돌린다
+            roomButton.hidden = true;
+          },
           onDragEnd: () => savePosition(pet),
         });
         keepInWindow(ctx, pet);
