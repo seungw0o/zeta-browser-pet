@@ -1,6 +1,9 @@
 import "./style.css";
 import type { Character } from "@/utils/characters";
-import { followCharacter, loadCharacter } from "@/utils/selected-character";
+import {
+  followCharacter,
+  loadSelectedCharacter,
+} from "@/utils/selected-character";
 import { enableDrag } from "./drag";
 import { createFace } from "./face";
 import { keepInWindow, placeAt } from "./position";
@@ -22,7 +25,7 @@ export default defineContentScript({
       onMount(container) {
         const pet = document.createElement("img");
         pet.className = "pet";
-        pet.draggable = false; // 이미지를 끌때 생기는 고스트 이미지 해제
+        pet.draggable = false; // 이미지를 끌 때 브라우저가 띄우는 반투명 복사본을 없앤다
 
         const face = createFace(ctx, pet);
         container.append(pet);
@@ -30,7 +33,7 @@ export default defineContentScript({
 
         enableDrag(pet, {
           onClick: face.showSurprised,
-          onDragStart: face.showIdle, // 드래그 할때에는 펫을 기본 상태로 변경
+          onDragStart: face.showIdle, // 놀란 표정 중에 끌면 기본 표정으로 되돌린다
           onDragEnd: () => savePosition(pet),
         });
         keepInWindow(ctx, pet);
@@ -40,12 +43,12 @@ export default defineContentScript({
     });
 
     // 고른 캐릭터가 생겼을 때 처음 띄운다. onMount의 이벤트가 두 번 등록되지 않게 한 번만 mount한다
-    const showCharacter = (character: Character | null) => {
+    const showPet = (character: Character | null) => {
       if (!character) return;
       if (!ui.mounted) ui.mount();
       ui.mounted?.changeCharacter(character);
     };
-    followCharacter(ctx, showCharacter); // 불러오는 사이에 고른 것도 놓치지 않게 먼저 지켜본다
-    showCharacter(await loadCharacter());
+    followCharacter(ctx, showPet); // 불러오는 사이에 고른 것도 놓치지 않게 먼저 지켜본다
+    showPet(await loadSelectedCharacter());
   },
 });

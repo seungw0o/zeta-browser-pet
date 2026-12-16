@@ -1,6 +1,9 @@
 import { type Character, CHARACTERS } from "@/utils/characters";
 import { openRoomList } from "@/utils/room-sync-request";
-import { loadCharacter, saveCharacter } from "@/utils/selected-character";
+import {
+  loadSelectedCharacter,
+  saveCharacter,
+} from "@/utils/selected-character";
 import { loadSyncedRooms } from "@/utils/synced-rooms";
 
 const createCard = (
@@ -39,7 +42,7 @@ const createCard = (
   return card;
 };
 
-const selected = await loadCharacter();
+const selected = await loadSelectedCharacter();
 const rooms = await loadSyncedRooms();
 document
   .querySelector("#characters")

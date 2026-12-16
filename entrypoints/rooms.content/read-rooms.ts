@@ -18,7 +18,7 @@ const readRooms = () => {
   return null; // 아직 그려지지 않았다
 };
 
-// zeta는 로그인 여부가 정해지기 전에 빈 목록 문구를 잠깐 보여 주고, 긴 목록은 나눠서 그린다. 그래서 처음 본 모습은 믿지 않고 화면이 잠잠해진 뒤에 다시 읽는다
+// 목록이 다 그려졌다는 신호가 없어서, 화면이 잠잠해지면 다 그려진 것으로 보고 읽는다
 export const waitForRooms = (ctx: ContentScriptContext) =>
   new Promise<HTMLAnchorElement[] | null>((resolve) => {
     let settleTimer: number | undefined;
@@ -43,7 +43,7 @@ export const waitForRooms = (ctx: ContentScriptContext) =>
 export const findCharacterRooms = (rooms: HTMLAnchorElement[]) => {
   const found: Partial<Record<Character["id"], string>> = {};
   for (const character of CHARACTERS) {
-    // 같은 캐릭터와 대화방이 여러 개면 목록에서 가장 위에 있는 방을 쓴다. 보통 최근에 대화한 방이 위에 온다
+    // 같은 캐릭터와 대화방이 여러 개면 목록에서 가장 위에 있는 방을 쓴다
     const room = rooms.find(
       (row) =>
         row.querySelector("img")?.src.split("?")[0] === character.plotImage,

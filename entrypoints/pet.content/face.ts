@@ -7,7 +7,7 @@ export const createFace = (
   ctx: ContentScriptContext,
   pet: HTMLImageElement,
 ) => {
-  let character: Character; // 띄우자마자 changeCharacter로 정한다
+  let character: Character; // 처음엔 비어 있다. index.ts에서 펫을 띄운 바로 다음 줄에 changeCharacter로 채운다
   let surprisedTimer: number | undefined;
 
   const showIdle = () => {
