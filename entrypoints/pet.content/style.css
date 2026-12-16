@@ -14,6 +14,34 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+  transform-origin: bottom;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pet-image {
+    animation: bob 1.2s ease-in-out infinite alternate;
+  }
+
+  .pet-image.squash {
+    animation:
+      bob 1.2s ease-in-out infinite alternate,
+      squash 350ms ease-out;
+  }
+}
+
+@keyframes bob {
+  to {
+    translate: 0 -6px;
+  }
+}
+
+@keyframes squash {
+  30% {
+    scale: 1.08 0.88;
+  }
+  60% {
+    scale: 0.97 1.04;
+  }
 }
 
 .room-button {

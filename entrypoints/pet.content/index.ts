@@ -6,6 +6,7 @@ import {
 } from "@/utils/selected-character";
 import { enableDrag } from "./drag";
 import { createFace } from "./face";
+import { squash } from "./motion";
 import { keepInWindow, placeAt } from "./position";
 import { createRoomButton } from "./room-button";
 import {
@@ -39,6 +40,7 @@ export default defineContentScript({
         enableDrag(pet, {
           onClick: () => {
             face.showSurprised();
+            squash(petImage);
             roomButton.hidden = false;
           },
           onDragStart: () => {
