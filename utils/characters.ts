@@ -1,22 +1,29 @@
 // 팝업과 content script가 같이 쓰는 목록. 캐릭터를 늘릴 때 이미지 두 장과 여기 한 항목만 추가하면 되게 한곳에 모은다
+// plotImage는 zeta 대화 목록에서 캐릭터를 찾을 때 쓰는 이미지 주소(? 뒤는 뺀다). 플롯 이름은 겹치거나 캐릭터 이름과 다를 수 있다
 export const CHARACTERS = [
   {
     id: "eve",
     name: "이브",
     idleImage: "/assets/characters/eve/idle.webp",
     surprisedImage: "/assets/characters/eve/surprised.webp",
+    plotImage:
+      "https://image.zeta-ai.io/plot-cover-image/b7b75d52-7dc9-445a-9b63-df33d9508c84/202f664d-b1c1-4b93-8dbd-d75346c4f416.png",
   },
   {
     id: "hayes",
     name: "헤이즈",
     idleImage: "/assets/characters/hayes/idle.webp",
     surprisedImage: "/assets/characters/hayes/surprised.webp",
+    plotImage:
+      "https://image.zeta-ai.io/profile-image/6703c52d-7ecd-440a-96ef-c2af0da28116/a611e68f-8f42-440b-8cee-c27b4472288d.jpeg",
   },
   {
     id: "leegyeom",
     name: "이 겸",
     idleImage: "/assets/characters/leegyeom/idle.webp",
     surprisedImage: "/assets/characters/leegyeom/surprised.webp",
+    plotImage:
+      "https://image.zeta-ai.io/profile-image-generation/4c3d731b-dcf7-4322-bb12-7659dbf531f4/ed61213d-ccd1-4402-aab6-0e2e946d2d54.jpeg",
   },
 ] as const; // 경로를 string이 아닌 글자 그대로의 타입으로 남겨서, 없는 이미지를 적으면 getURL에서 타입 에러가 나게 한다
 
