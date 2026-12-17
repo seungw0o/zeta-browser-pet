@@ -1,15 +1,22 @@
 import { placeAt } from "./position";
 
 const DRAG_THRESHOLD_PX = 4;
+const TURN_THRESHOLD_PX = 3;
 
-// 클릭과 드래그 시작, 끝을 알려주기만 한다. 그때 무엇을 할지는 부르는 쪽에서 정한다
+// 클릭과 드래그 시작, 방향, 끝을 알려주기만 한다. 그때 무엇을 할지는 부르는 쪽에서 정한다
 export const enableDrag = (
   pet: HTMLElement,
   {
     onClick,
     onDragStart,
+    onDragTurn,
     onDragEnd,
-  }: { onClick: () => void; onDragStart: () => void; onDragEnd: () => void },
+  }: {
+    onClick: () => void;
+    onDragStart: () => void;
+    onDragTurn: (toRight: boolean) => void;
+    onDragEnd: () => void;
+  },
 ) => {
   let drag: {
     pointerId: number;
@@ -18,6 +25,7 @@ export const enableDrag = (
     startX: number; // 누른 지점의 좌표. 여기서 얼마나 움직였는지 잰다
     startY: number;
     moved: boolean; // 기준 거리보다 많이 움직였는지. 클릭과 드래그를 구분한다
+    turnX: number; // 마지막으로 방향을 판단한 x좌표
   } | null = null;
 
   pet.addEventListener("pointerdown", (e) => {
@@ -32,6 +40,7 @@ export const enableDrag = (
       startX: e.clientX,
       startY: e.clientY,
       moved: false,
+      turnX: e.clientX,
     };
   });
 
@@ -47,6 +56,10 @@ export const enableDrag = (
       onDragStart();
     }
     placeAt(pet, e.clientX - drag.offsetX, e.clientY - drag.offsetY);
+    const stepX = e.clientX - drag.turnX;
+    if (Math.abs(stepX) < TURN_THRESHOLD_PX) return; // 손이 조금 떨릴 때마다 기우는 방향이 바뀌지 않게 한다
+    drag.turnX = e.clientX;
+    onDragTurn(stepX > 0);
   });
 
   const endDrag = (e: PointerEvent) => {
