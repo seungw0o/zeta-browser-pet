@@ -1,4 +1,5 @@
 import { type ContentScriptContext, storage } from "#imports";
+import { unwatchOnInvalidated } from "./unwatch-on-invalidated";
 
 const petVisible = storage.defineItem<boolean>("local:petVisible", {
   fallback: true,
@@ -14,5 +15,5 @@ export const followPetVisible = (
   onChange: (visible: boolean) => void,
 ) => {
   const unwatch = petVisible.watch(onChange);
-  ctx.onInvalidated(unwatch);
+  unwatchOnInvalidated(ctx, unwatch);
 };

@@ -1,6 +1,7 @@
 import { type ContentScriptContext, storage } from "#imports";
 import { type Character, CHARACTERS } from "./characters";
 import { loadSyncedRooms } from "./synced-rooms";
+import { unwatchOnInvalidated } from "./unwatch-on-invalidated";
 
 // 이미지 경로까지 저장하면 나중에 경로가 바뀌었을 때 옛날 경로가 남아서 id만 저장한다
 const selectedId = storage.defineItem<Character["id"] | null>(
@@ -30,5 +31,5 @@ export const followCharacter = (
   const unwatch = selectedId.watch(async () =>
     onChange(await loadSelectedCharacter()),
   );
-  ctx.onInvalidated(unwatch);
+  unwatchOnInvalidated(ctx, unwatch);
 };
