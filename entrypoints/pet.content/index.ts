@@ -1,5 +1,6 @@
 import "./style.css";
 import type { Character } from "@/utils/characters";
+import { followPetVisible, loadPetVisible } from "@/utils/pet-visible";
 import {
   followCharacter,
   loadSelectedCharacter,
@@ -61,16 +62,27 @@ export default defineContentScript({
         });
         keepInWindow(ctx, pet);
         followSavedPosition(ctx, pet);
-        return face; // ui.mounted로 꺼내 쓴다
+
+        const setVisible = (visible: boolean) => {
+          // display: none이면 펫 크기가 0x0이 돼서, 숨긴 동안 창 크기나 위치가 바뀌면 엉뚱한 자리로 간다
+          container.style.visibility = visible ? "" : "hidden";
+          // 팝업에서 누른 클릭은 페이지의 pointerdown 리스너에 오지 않아서 여기서 닫는다
+          if (!visible) roomButton.hidden = true;
+        };
+        return { ...face, setVisible }; // ui.mounted로 꺼내 쓴다
       },
     });
 
     // 고른 캐릭터가 생겼을 때 처음 띄운다. onMount의 이벤트가 두 번 등록되지 않게 한 번만 mount한다
-    const showPet = (character: Character | null) => {
+    const showPet = async (character: Character | null) => {
       if (!character) return;
+      // 꺼 둔 펫이 잠깐 보이지 않게 mount 전에 읽는다
+      const visible = await loadPetVisible();
       if (!ui.mounted) ui.mount();
       ui.mounted?.changeCharacter(character);
+      ui.mounted?.setVisible(visible);
     };
+    followPetVisible(ctx, (visible) => ui.mounted?.setVisible(visible));
     followCharacter(ctx, showPet); // 불러오는 사이에 고른 것도 놓치지 않게 먼저 지켜본다
     showPet(await loadSelectedCharacter());
   },
