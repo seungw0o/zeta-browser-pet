@@ -2,7 +2,7 @@ import type { ContentScriptContext } from "#imports";
 import type { Character } from "@/utils/characters";
 import { createNotice } from "./notice";
 
-const GIVE_UP_MS = 5000;
+const GIVE_UP_MS = 3000;
 
 export const noticeBrokenRoom = async (
   ctx: ContentScriptContext,
