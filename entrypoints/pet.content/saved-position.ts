@@ -1,4 +1,5 @@
 import { storage, type ContentScriptContext } from "#imports";
+import { unwatchOnInvalidated } from "@/utils/unwatch-on-invalidated";
 import { placeAt } from "./position";
 
 const savedPosition = storage.defineItem<{ x: number; y: number } | null>(
@@ -22,5 +23,5 @@ export const followSavedPosition = (
   const unwatch = savedPosition.watch((position) => {
     if (position) placeAt(pet, position.x, position.y);
   });
-  ctx.onInvalidated(unwatch);
+  unwatchOnInvalidated(ctx, unwatch);
 };
