@@ -20,6 +20,8 @@ export default defineContentScript({
   matches: ["<all_urls>"],
   cssInjectionMode: "ui",
   async main(ctx) {
+    // 다른 폴더에서 불러온 확장 프로그램은 id가 달라서, 거기서 남긴 예전 펫은 WXT가 지우지 못한다. 새 펫을 만들기 전에 직접 지운다
+    document.querySelectorAll("zeta-pet").forEach((oldPet) => oldPet.remove());
     const savedPosition = await loadPosition(); // 펫을 띄운 뒤에 불러오면 기본 자리에 보였다가 옮겨 가서 먼저 불러온다
     const ui = await createShadowRootUi(ctx, {
       name: "zeta-pet",
@@ -78,6 +80,8 @@ export default defineContentScript({
       if (!character) return;
       // 꺼 둔 펫이 잠깐 보이지 않게 mount 전에 읽는다
       const visible = await loadPetVisible();
+      // 로딩 중이던 탭에는 스크립트가 두 번 들어올 수 있다. 먼저 시작한 쪽이 뒤늦게 펫을 하나 더 띄우지 않게 한다
+      if (ctx.isInvalid) return;
       if (!ui.mounted) ui.mount();
       ui.mounted?.changeCharacter(character);
       ui.mounted?.setVisible(visible);
