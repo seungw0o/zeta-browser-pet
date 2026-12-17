@@ -59,6 +59,7 @@ pnpm build   # 배포용 빌드: .output/chrome-mv3 에 결과물 생성
 ```
 .
 ├── entrypoints/
+│   ├── background.ts    # 설치하거나 다시 로드하면 열려 있던 탭에 펫을 넣음
 │   ├── pet.content/     # 모든 사이트에 펫을 띄움
 │   ├── rooms.content/   # zeta 대화 목록을 읽고, 방이 안 열리면 안내
 │   └── popup/           # 툴바 아이콘을 누르면 뜨는 팝업
