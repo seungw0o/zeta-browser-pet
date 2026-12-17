@@ -1,4 +1,5 @@
 import { type Character, CHARACTERS } from "@/utils/characters";
+import { loadPetVisible, savePetVisible } from "@/utils/pet-visible";
 import { openRoomList } from "@/utils/room-sync-request";
 import {
   loadSelectedCharacter,
@@ -41,6 +42,13 @@ const createCard = (
 
   return card;
 };
+
+// 켜짐 상태와 키보드 조작을 브라우저가 해줘서 버튼 대신 checkbox를 쓴다
+const petSwitch = document.querySelector<HTMLInputElement>("#pet-visible");
+if (petSwitch) {
+  petSwitch.checked = await loadPetVisible();
+  petSwitch.addEventListener("change", () => savePetVisible(petSwitch.checked));
+}
 
 const selected = await loadSelectedCharacter();
 const rooms = await loadSyncedRooms();
